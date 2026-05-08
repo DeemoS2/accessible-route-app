@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>실이동 가능 경로 안내</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <h1>실이동 가능 경로 안내</h1>
+    <p>이동약자 유형에 따라 실제로 갈 수 있는 경로를 안내합니다.</p>
+  </header>
+
+  <section class="controls">
+    <label for="mobilityType">이동 유형</label>
+    <select id="mobilityType">
+      <option value="wheelchair">휠체어 사용자</option>
+      <option value="crutch">목발 사용자</option>
+      <option value="stroller">유모차 이용자</option>
+      <option value="carrier">캐리어 이용자</option>
+    </select>
+
+    <label for="start">출발지</label>
+    <select id="start"></select>
+
+    <label for="end">목적지</label>
+    <select id="end"></select>
+
+    <button id="routeBtn">경로 후보 보기</button>
+    <button id="locationBtn">내 위치 확인</button>
+  </section>
+
+  <main>
+    <section class="route-options">
+      <h2>추천 경로 후보</h2>
+      <p>이동 유형에 따라 위험 수준이 다르게 표시됩니다.</p>
+      <div id="routeList" class="route-list">
+        <div class="empty-message">목적지를 선택한 뒤 경로 후보 보기를 눌러주세요.</div>
+      </div>
+    </section>
+
+    <div id="map"></div>
+
+    <section class="route-card hidden" id="routeCard">
+      <div class="grade available" id="routeGrade">이동 가능</div>
+      <h2 id="routeName">아주대학교 정문 → 중앙도서관</h2>
+      <p class="route-summary" id="routeSummary">경로 설명</p>
+
+      <div class="info-grid">
+        <div>
+          <span>거리</span>
+          <strong id="distance">-</strong>
+        </div>
+        <div>
+          <span>예상 시간</span>
+          <strong id="time">-</strong>
+        </div>
+        <div>
+          <span>평균 경사도</span>
+          <strong id="slope">-</strong>
+        </div>
+        <div>
+          <span>턱 높이</span>
+          <strong id="curb">-</strong>
+        </div>
+      </div>
+
+      <ul>
+        <li id="elevator">엘리베이터: -</li>
+        <li id="restroom">장애인 화장실: -</li>
+        <li id="surface">노면 상태: -</li>
+      </ul>
+
+      <button id="reportBtn">이 경로 정보 제보하기</button>
+      <button id="surveyBtn">설문 참여하기</button>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="reportModal">
+    <div class="modal-box">
+      <h2>경로 정보 제보</h2>
+      <p>해당 경로에서 발견한 문제를 선택해 주세요.</p>
+
+      <div class="issue-options">
+        <button type="button" class="issue-option" data-issue="엘리베이터 고장">엘리베이터 고장</button>
+        <button type="button" class="issue-option" data-issue="공사 중">공사 중</button>
+        <button type="button" class="issue-option" data-issue="턱이 높음">턱이 높음</button>
+        <button type="button" class="issue-option" data-issue="경사가 심함">경사가 심함</button>
+        <button type="button" class="issue-option" data-issue="노면 불량">노면 불량</button>
+      </div>
+
+      <button class="submit" id="submitReport">제보하기</button>
+      <button class="close" id="closeModal">닫기</button>
+    </div>
+  </div>
+
+  <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=2gyliw884g"></script>
+  <script src="script.js"></script>
+</body>
+</html>
