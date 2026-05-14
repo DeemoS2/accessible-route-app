@@ -3,96 +3,71 @@ const FIXED_START_ID = "main_gate";
 const places = {
   main_gate: {
     name: "아주대학교 정문",
-    coord: [37.28148, 127.04309],
+    coord: [37.280060, 127.043724],
     elevator: "해당 없음",
     restroom: "해당 없음",
-    note: "출발지 고정"
-  },
-
-  woncheon: {
-    name: "원천관",
-    coord: [37.28405, 127.04435],
-    elevator: "현장조사 후 입력",
-    restroom: "현장조사 후 입력",
-    note: "주요 건물"
+    note: "출발지"
   },
 
   central_library: {
     name: "중앙도서관",
-    coord: [37.28328, 127.04572],
-    elevator: "현장조사 후 입력",
+    coord: [37.281333, 127.044228],
+    elevator: "있음",
     restroom: "현장조사 후 입력",
     note: "주요 건물"
   },
 
   seongho: {
     name: "성호관",
-    coord: [37.28382, 127.04525],
-    elevator: "현장조사 후 입력",
+    coord: [37.281673, 127.044233],
+    elevator: "있음",
     restroom: "현장조사 후 입력",
     note: "주요 건물"
   },
 
-  student_center_1: {
-    name: "제1학생회관",
-    coord: [37.28418, 127.04602],
-    elevator: "현장조사 후 입력",
-    restroom: "현장조사 후 입력",
-    note: "주요 건물"
-  },
-
-  student_center_2: {
-    name: "제2학생회관",
-    coord: [37.28462, 127.04658],
-    elevator: "현장조사 후 입력",
+  woncheon: {
+    name: "원천관",
+    coord: [37.282933, 127.043509],
+    elevator: "없음",
     restroom: "현장조사 후 입력",
     note: "주요 건물"
   },
 
   paldal: {
     name: "팔달관",
-    coord: [37.28522, 127.04508],
-    elevator: "현장조사 후 입력",
+    coord: [37.284298, 127.044432],
+    elevator: "있음",
     restroom: "현장조사 후 입력",
     note: "계단 경로와 우회 경로 구분 필요"
   },
 
-  yulgok: {
-    name: "율곡관",
-    coord: [37.28430, 127.04725],
-    elevator: "현장조사 후 입력",
+  student_center_1: {
+    name: "제1학생회관",
+    coord: [37.283598, 127.045344],
+    elevator: "있음",
     restroom: "현장조사 후 입력",
-    note: "주요 건물"
+    note: "1층 경로와 2층 경로 구분"
   },
 
-  dasan: {
-    name: "다산관",
-    coord: [37.28455, 127.04810],
-    elevator: "현장조사 후 입력",
+  student_center_2: {
+    name: "제2학생회관",
+    coord: [37.283206, 127.045966],
+    elevator: "있음",
     restroom: "현장조사 후 입력",
-    note: "주요 건물"
-  },
-
-  ajou_hospital: {
-    name: "아주대학교 병원",
-    coord: [37.28005, 127.04918],
-    elevator: "현장조사 후 입력",
-    restroom: "현장조사 후 입력",
-    note: "주요 건물"
+    note: "정문 경로와 옆문 경로 구분"
   }
 };
 
-const destinationIds = [
-  "woncheon",
-  "central_library",
-  "seongho",
-  "student_center_1",
-  "student_center_2",
-  "paldal",
-  "yulgok",
-  "dasan",
-  "ajou_hospital"
-];
+const destinations = {
+  central_library: { name: "중앙도서관" },
+  seongho: { name: "성호관" },
+  woncheon: { name: "원천관" },
+  paldal: { name: "팔달관" },
+  student_center_1: { name: "제1학생회관" },
+  student_center_2: { name: "제2학생회관" }
+};
+
+const destinationIds = Object.keys(destinations);
 
 const mobilityLabels = {
   wheelchair: "휠체어 사용자",
@@ -115,45 +90,63 @@ const gradeScore = {
   blocked: 4
 };
 
-const routes = {
-  "main_gate-woncheon": [
-    {
-      id: "main_gate_woncheon_1",
-      title: "정문 → 원천관 기본 경로",
-      summary: "정문에서 원천관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 376m",
-      time: "약 6분",
-      slope: "현장조사 후 입력",
-      curb: "현장조사 후 입력",
-      elevator: "원천관 엘리베이터: 현장조사 후 입력",
-      restroom: "원천관 장애인 화장실: 현장조사 후 입력",
-      surface: "노면 상태: 현장조사 후 입력",
-      profileGrades: {
-        wheelchair: "caution",
-        crutch: "available",
-        stroller: "caution",
-        carrier: "available"
-      },
-      path: [
-        [37.28148, 127.04309],
-        [37.28240, 127.04310],
-        [37.28300, 127.04315],
-        [37.28355, 127.04370],
-        [37.28405, 127.04435]
-      ]
-    }
-  ],
+const slopeWarnings = [
+  {
+    coord: [37.282912, 127.044557],
+    angle: "16.1도",
+    text: "16.1도 급경사 구간"
+  },
+  {
+    coord: [37.283324, 127.044642],
+    angle: "9.6도",
+    text: "9.6도 경사 구간"
+  },
+  {
+    coord: [37.283450, 127.044533],
+    angle: "9.9도",
+    text: "9.9도 경사 구간"
+  },
+  {
+    coord: [37.284009, 127.043517],
+    angle: "10.8도",
+    text: "10.8도 급경사 구간"
+  },
+  {
+    coord: [37.283255, 127.042426],
+    angle: "8.4도",
+    text: "8.4도 경사 구간"
+  },
+  {
+    coord: [37.281436, 127.044767],
+    angle: "7.2도",
+    text: "7.2도 경사 구간"
+  },
+  {
+    coord: [37.281343, 127.044888],
+    angle: "7.8도",
+    text: "7.8도 경사 구간"
+  },
+  {
+    coord: [37.282711, 127.045905],
+    angle: "5.4도",
+    text: "5.4도 경사 구간"
+  }
+];
 
+const WARNING_DISTANCE_METERS = 8;
+
+const routes = {
   "main_gate-central_library": [
     {
       id: "main_gate_library_1",
       title: "정문 → 중앙도서관 기본 경로",
+      arrivalName: "중앙도서관",
       summary: "정문에서 중앙도서관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 289m",
+      distance: "약 188m",
       time: "약 4분",
-      slope: "현장조사 후 입력",
+      slope: "평지 구간",
       curb: "현장조사 후 입력",
-      elevator: "중앙도서관 엘리베이터: 현장조사 후 입력",
+      elevator: "중앙도서관 엘리베이터: 있음",
       restroom: "중앙도서관 장애인 화장실: 현장조사 후 입력",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
@@ -163,140 +156,161 @@ const routes = {
         carrier: "available"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28252, 127.04308],
-        [37.28252, 127.04558],
-        [37.28328, 127.04558],
-        [37.28328, 127.04572]
+        [37.280060, 127.043724],
+        [37.281316, 127.043684],
+        [37.281333, 127.044228]
       ]
     }
   ],
 
   "main_gate-seongho": [
     {
-      id: "main_gate_seongho_1",
-      title: "정문 → 성호관 기본 경로",
-      summary: "정문에서 성호관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 364m",
-      time: "약 6분",
-      slope: "현장조사 후 입력",
+      id: "main_gate_seongho_accessible",
+      title: "정문 → 성호관 접근성 우선 경로",
+      arrivalName: "성호관",
+      summary: "정문에서 성호관으로 이동하는 우회형 보행 경로입니다.",
+      distance: "약 424m",
+      time: "약 9분",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "성호관 엘리베이터: 현장조사 후 입력",
+      elevator: "성호관 엘리베이터: 있음",
       restroom: "성호관 장애인 화장실: 현장조사 후 입력",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
-        wheelchair: "caution",
+        wheelchair: "available",
         crutch: "available",
-        stroller: "caution",
+        stroller: "available",
         carrier: "available"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28240, 127.04310],
-        [37.28300, 127.04315],
-        [37.28345, 127.04410],
-        [37.28365, 127.04475],
-        [37.28382, 127.04525]
+        [37.280060, 127.043724],
+        [37.281316, 127.043684],
+        [37.281344, 127.044773],
+        [37.281830, 127.044773],
+        [37.282642, 127.045211],
+        [37.282804, 127.044864]
       ]
-    }
-  ],
-
-  "main_gate-student_center_1": [
+    },
     {
-      id: "main_gate_student1_1",
-      title: "정문 → 제1학생회관 기본 경로",
-      summary: "정문에서 제1학생회관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 445m",
+      id: "main_gate_seongho_short",
+      title: "정문 → 성호관 단축 경로",
+      arrivalName: "성호관",
+      summary: "정문에서 성호관으로 이동하는 비교적 짧은 경로입니다. 중간에 급경사 구간이 있어 주의가 필요합니다.",
+      distance: "약 372m",
       time: "약 8분",
-      slope: "현장조사 후 입력",
+      slope: "16.1도 급경사 구간 포함",
       curb: "현장조사 후 입력",
-      elevator: "제1학생회관 엘리베이터: 현장조사 후 입력",
-      restroom: "제1학생회관 장애인 화장실: 현장조사 후 입력",
+      elevator: "성호관 엘리베이터: 있음",
+      restroom: "성호관 장애인 화장실: 현장조사 후 입력",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
-        wheelchair: "caution",
-        crutch: "available",
-        stroller: "caution",
-        carrier: "available"
+        wheelchair: "blocked",
+        crutch: "caution",
+        stroller: "blocked",
+        carrier: "assist"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28240, 127.04310],
-        [37.28300, 127.04315],
-        [37.28355, 127.04430],
-        [37.28392, 127.04518],
-        [37.28418, 127.04602]
+        [37.280060, 127.043724],
+        [37.281826, 127.043662],
+        [37.282919, 127.044549],
+        [37.282804, 127.044864]
       ]
     }
   ],
 
-  "main_gate-student_center_2": [
+  "main_gate-woncheon": [
     {
-      id: "main_gate_student2_1",
-      title: "정문 → 제2학생회관 기본 경로",
-      summary: "정문에서 제2학생회관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 550m",
-      time: "약 14분",
-      slope: "현장조사 후 입력",
+      id: "main_gate_woncheon_stairs",
+      title: "정문 → 원천관 계단 포함 경로",
+      arrivalName: "원천관",
+      summary: "가장 직접적인 경로이지만 계단이 포함될 수 있습니다.",
+      distance: "약 395m",
+      time: "약 8분",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "제2학생회관 엘리베이터: 현장조사 후 입력",
-      restroom: "제2학생회관 장애인 화장실: 현장조사 후 입력",
-      surface: "노면 상태: 현장조사 후 입력",
+      elevator: "원천관 엘리베이터: 없음",
+      restroom: "원천관 장애인 화장실: 현장조사 후 입력",
+      surface: "계단 포함 가능",
       profileGrades: {
-        wheelchair: "caution",
+        wheelchair: "blocked",
         crutch: "available",
-        stroller: "caution",
+        stroller: "blocked",
+        carrier: "assist"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.282784, 127.044368],
+        [37.282754, 127.043525]
+      ]
+    },
+    {
+      id: "main_gate_woncheon_back",
+      title: "정문 → 원천관 후문 무계단 경로",
+      arrivalName: "원천관 후문",
+      summary: "휠체어와 유모차 사용자를 고려한 원천관 후문 접근 경로입니다.",
+      distance: "약 405m",
+      time: "약 9분",
+      slope: "경사 정보 조사 중",
+      curb: "현장조사 후 입력",
+      elevator: "원천관 엘리베이터: 없음",
+      restroom: "원천관 장애인 화장실: 현장조사 후 입력",
+      surface: "무계단 우선 경로",
+      profileGrades: {
+        wheelchair: "available",
+        crutch: "caution",
+        stroller: "available",
         carrier: "caution"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28248, 127.04308],
-        [37.28248, 127.04510],
-        [37.28372, 127.04510],
-        [37.28408, 127.04590],
-        [37.28436, 127.04618],
-        [37.28462, 127.04658]
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283237, 127.044601],
+        [37.283326, 127.044271]
       ]
     }
   ],
 
   "main_gate-paldal": [
     {
-      id: "main_gate_paldal_direct",
-      title: "직선 경로(계단 포함)",
-      summary: "가장 짧은 경로이지만 계단이 포함될 수 있는 경로입니다.",
-      distance: "약 503m",
-      time: "약 9분",
-      slope: "현장조사 후 입력",
+      id: "main_gate_paldal_stairs",
+      title: "정문 → 팔달관 계단 포함 경로",
+      arrivalName: "팔달관",
+      summary: "가장 직접적인 경로이지만 계단이 포함될 수 있습니다.",
+      distance: "약 508m",
+      time: "약 11분",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "팔달관 엘리베이터: 현장조사 후 입력",
+      elevator: "팔달관 엘리베이터: 있음",
       restroom: "팔달관 장애인 화장실: 현장조사 후 입력",
       surface: "계단 포함 가능",
       profileGrades: {
         wheelchair: "blocked",
         crutch: "available",
         stroller: "blocked",
-        carrier: "caution"
+        carrier: "assist"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28242, 127.04310],
-        [37.28305, 127.04318],
-        [37.28370, 127.04420],
-        [37.28440, 127.04475],
-        [37.28482, 127.04505],
-        [37.28522, 127.04508]
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283770, 127.044936],
+        [37.283868, 127.044837],
+        [37.283964, 127.044791],
+        [37.284031, 127.044727],
+        [37.284073, 127.044531],
+        [37.284182, 127.044443]
       ]
     },
     {
-      id: "main_gate_paldal_accessible",
-      title: "우회 경로(무계단 우선)",
-      summary: "휠체어, 유모차 사용자를 고려한 우회 경로입니다.",
-      distance: "약 620m",
-      time: "약 11분",
-      slope: "현장조사 후 입력",
+      id: "main_gate_paldal_accessible_1",
+      title: "정문 → 팔달관 무계단 우회 경로 1",
+      arrivalName: "팔달관",
+      summary: "휠체어와 유모차 사용자를 고려한 팔달관 우회 경로입니다.",
+      distance: "약 669m",
+      time: "약 14분",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "팔달관 엘리베이터: 현장조사 후 입력",
+      elevator: "팔달관 엘리베이터: 있음",
       restroom: "팔달관 장애인 화장실: 현장조사 후 입력",
       surface: "무계단 우선 경로",
       profileGrades: {
@@ -306,87 +320,84 @@ const routes = {
         carrier: "caution"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28248, 127.04308],
-        [37.28335, 127.04310],
-        [37.28405, 127.04355],
-        [37.28448, 127.04415],
-        [37.28482, 127.04472],
-        [37.28505, 127.04495],
-        [37.28522, 127.04508]
+        [37.280060, 127.043724],
+        [37.282022, 127.043378],
+        [37.283858, 127.042069],
+        [37.283969, 127.043378],
+        [37.284120, 127.044115],
+        [37.284182, 127.044443]
       ]
-    }
-  ],
-
-  "main_gate-yulgok": [
+    },
     {
-      id: "main_gate_yulgok_1",
-      title: "정문 → 율곡관 기본 경로",
-      summary: "정문에서 율곡관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 426m",
-      time: "약 7분",
-      slope: "현장조사 후 입력",
+      id: "main_gate_paldal_accessible_2",
+      title: "정문 → 팔달관 무계단 우회 경로 2",
+      arrivalName: "팔달관",
+      summary: "계단을 피하기 위해 돌아가는 팔달관 대체 경로입니다.",
+      distance: "약 648m",
+      time: "약 13분",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "율곡관 엘리베이터: 현장조사 후 입력",
-      restroom: "율곡관 장애인 화장실: 현장조사 후 입력",
-      surface: "노면 상태: 현장조사 후 입력",
+      elevator: "팔달관 엘리베이터: 있음",
+      restroom: "팔달관 장애인 화장실: 현장조사 후 입력",
+      surface: "무계단 우선 경로",
       profileGrades: {
         wheelchair: "available",
-        crutch: "available",
+        crutch: "caution",
         stroller: "available",
-        carrier: "available"
+        carrier: "caution"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28252, 127.04308],
-        [37.28252, 127.04662],
-        [37.28382, 127.04662],
-        [37.28430, 127.04725]
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283403, 127.044706],
+        [37.283548, 127.044223],
+        [37.283663, 127.044062],
+        [37.283655, 127.043466],
+        [37.283706, 127.043391],
+        [37.283964, 127.043372],
+        [37.284133, 127.044091],
+        [37.284182, 127.044443]
       ]
     }
   ],
 
-  "main_gate-dasan": [
+  "main_gate-student_center_1": [
     {
-      id: "main_gate_dasan_1",
-      title: "정문 → 다산관 기본 경로",
-      summary: "정문에서 다산관으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 601m",
+      id: "main_gate_student1_2f",
+      title: "정문 → 제1학생회관 2층 경로",
+      arrivalName: "제1학생회관 2층",
+      summary: "정문에서 제1학생회관 2층 방향으로 접근하는 경로입니다.",
+      distance: "약 450m",
       time: "약 10분",
-      slope: "현장조사 후 입력",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "다산관 엘리베이터: 현장조사 후 입력",
-      restroom: "다산관 장애인 화장실: 현장조사 후 입력",
+      elevator: "제1학생회관 엘리베이터: 있음",
+      restroom: "제1학생회관 장애인 화장실: 현장조사 후 입력",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
         wheelchair: "caution",
         crutch: "available",
         stroller: "caution",
-        carrier: "caution"
+        carrier: "available"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28248, 127.04308],
-        [37.28248, 127.04520],
-        [37.28372, 127.04520],
-        [37.28405, 127.04605],
-        [37.28405, 127.04755],
-        [37.28455, 127.04810]
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283768, 127.044939],
+        [37.283730, 127.045035]
       ]
-    }
-  ],
-
-  "main_gate-ajou_hospital": [
+    },
     {
-      id: "main_gate_hospital_1",
-      title: "정문 → 아주대학교 병원 기본 경로",
-      summary: "정문에서 아주대학교 병원으로 이동하는 기본 보행 경로입니다.",
-      distance: "약 604m",
+      id: "main_gate_student1_1f",
+      title: "정문 → 제1학생회관 1층 경로",
+      arrivalName: "제1학생회관 1층",
+      summary: "정문에서 제1학생회관 1층으로 접근하는 경로입니다.",
+      distance: "약 456m",
       time: "약 10분",
-      slope: "현장조사 후 입력",
+      slope: "경사 정보 조사 중",
       curb: "현장조사 후 입력",
-      elevator: "병원 엘리베이터: 현장조사 후 입력",
-      restroom: "병원 장애인 화장실: 현장조사 후 입력",
+      elevator: "제1학생회관 엘리베이터: 있음",
+      restroom: "제1학생회관 장애인 화장실: 현장조사 후 입력",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
         wheelchair: "available",
@@ -395,13 +406,67 @@ const routes = {
         carrier: "available"
       },
       path: [
-        [37.28148, 127.04309],
-        [37.28115, 127.04335],
-        [37.28085, 127.04445],
-        [37.28052, 127.04585],
-        [37.28018, 127.04745],
-        [37.27992, 127.04875],
-        [37.28005, 127.04918]
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283232, 127.044612],
+        [37.283499, 127.045465]
+      ]
+    }
+  ],
+
+  "main_gate-student_center_2": [
+    {
+      id: "main_gate_student2_no_stairs",
+      title: "정문 → 제2학생회관 무계단 경로",
+      arrivalName: "제2학생회관 정문",
+      summary: "휠체어와 유모차 사용자를 고려한 제2학생회관 무계단 접근 경로입니다.",
+      distance: "약 511m",
+      time: "약 11분",
+      slope: "경사 정보 조사 중",
+      curb: "현장조사 후 입력",
+      elevator: "제2학생회관 엘리베이터: 있음",
+      restroom: "제2학생회관 장애인 화장실: 현장조사 후 입력",
+      surface: "무계단 우선 경로",
+      profileGrades: {
+        wheelchair: "available",
+        crutch: "caution",
+        stroller: "available",
+        carrier: "caution"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281314, 127.043684],
+        [37.281380, 127.045945],
+        [37.282449, 127.045899],
+        [37.282554, 127.045918],
+        [37.282923, 127.045891]
+      ]
+    },
+    {
+      id: "main_gate_student2_stairs",
+      title: "정문 → 제2학생회관 계단 포함 경로",
+      arrivalName: "제2학생회관 옆문",
+      summary: "계단이 포함될 수 있는 제2학생회관 단축 경로입니다.",
+      distance: "약 505m",
+      time: "약 11분",
+      slope: "경사 정보 조사 중",
+      curb: "현장조사 후 입력",
+      elevator: "제2학생회관 엘리베이터: 있음",
+      restroom: "제2학생회관 장애인 화장실: 현장조사 후 입력",
+      surface: "계단 포함 가능",
+      profileGrades: {
+        wheelchair: "blocked",
+        crutch: "available",
+        stroller: "blocked",
+        carrier: "assist"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283260, 127.044628],
+        [37.283384, 127.044893],
+        [37.283535, 127.045558],
+        [37.283318, 127.045899]
       ]
     }
   ]
@@ -414,6 +479,15 @@ let buildingMarkers = [];
 let selectedIssue = "";
 let openedInfoWindow = null;
 
+function closeOpenedInfoWindow() {
+  if (openedInfoWindow) {
+    openedInfoWindow.close();
+    openedInfoWindow = null;
+  }
+}
+
+window.closeOpenedInfoWindow = closeOpenedInfoWindow;
+
 const startSelect = document.getElementById("start");
 const endSelect = document.getElementById("end");
 const mobilitySelect = document.getElementById("mobilityType");
@@ -423,9 +497,68 @@ function createLatLng(coord) {
   return new naver.maps.LatLng(coord[0], coord[1]);
 }
 
+function toMeterPoint(coord) {
+  const lat = coord[0];
+  const lng = coord[1];
+  const baseLat = 37.2825;
+
+  return {
+    x: lng * 111320 * Math.cos(baseLat * Math.PI / 180),
+    y: lat * 111320
+  };
+}
+
+function distancePointToSegmentMeters(point, start, end) {
+  const p = toMeterPoint(point);
+  const a = toMeterPoint(start);
+  const b = toMeterPoint(end);
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+
+  if (dx === 0 && dy === 0) {
+    return Math.hypot(p.x - a.x, p.y - a.y);
+  }
+
+  const t = Math.max(
+    0,
+    Math.min(
+      1,
+      ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)
+    )
+  );
+
+  const closest = {
+    x: a.x + t * dx,
+    y: a.y + t * dy
+  };
+
+  return Math.hypot(p.x - closest.x, p.y - closest.y);
+}
+
+function isWarningOnRoute(warning, path) {
+  for (let i = 0; i < path.length - 1; i++) {
+    const distance = distancePointToSegmentMeters(
+      warning.coord,
+      path[i],
+      path[i + 1]
+    );
+
+    if (distance <= WARNING_DISTANCE_METERS) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function getWarningsForRoute(route) {
+  return slopeWarnings.filter(warning => isWarningOnRoute(warning, route.path));
+}
+
 function initMap() {
   map = new naver.maps.Map("map", {
-    center: createLatLng([37.2829, 127.0454]),
+    center: createLatLng([37.2824, 127.0448]),
     zoom: 16,
     mapTypeControl: true,
     zoomControl: true,
@@ -440,11 +573,11 @@ function setupFixedStart() {
 
   const option = document.createElement("option");
   option.value = FIXED_START_ID;
-  option.textContent = places[FIXED_START_ID].name + " (고정)";
+  option.textContent = places[FIXED_START_ID].name;
 
   startSelect.appendChild(option);
   startSelect.value = FIXED_START_ID;
-  startSelect.disabled = true;
+  startSelect.disabled = false;
 }
 
 function populateDestinationSelect() {
@@ -453,7 +586,7 @@ function populateDestinationSelect() {
   destinationIds.forEach(id => {
     const option = document.createElement("option");
     option.value = id;
-    option.textContent = places[id].name;
+    option.textContent = destinations[id].name;
     endSelect.appendChild(option);
   });
 
@@ -470,7 +603,35 @@ function renderBuildingMarkers() {
 
     const infoWindow = new naver.maps.InfoWindow({
       content: `
-        <div style="padding:12px;min-width:190px;font-size:13px;line-height:1.6;">
+        <div style="
+          position:relative;
+          padding:14px 40px 14px 14px;
+          min-width:220px;
+          font-size:13px;
+          line-height:1.6;
+          background:white;
+        ">
+          <button
+            type="button"
+            onclick="closeOpenedInfoWindow()"
+            style="
+              position:absolute;
+              top:8px;
+              right:8px;
+              width:24px;
+              height:24px;
+              border:none;
+              border-radius:50%;
+              background:#eeeeee;
+              color:#333333;
+              font-weight:bold;
+              cursor:pointer;
+              line-height:24px;
+              padding:0;
+              font-size:16px;
+            "
+          >×</button>
+
           <strong style="font-size:15px;">${place.name}</strong><br>
           엘리베이터: ${place.elevator}<br>
           장애인 화장실: ${place.restroom}<br>
@@ -480,10 +641,7 @@ function renderBuildingMarkers() {
     });
 
     naver.maps.Event.addListener(marker, "click", () => {
-      if (openedInfoWindow) {
-        openedInfoWindow.close();
-      }
-
+      closeOpenedInfoWindow();
       infoWindow.open(map, marker);
       openedInfoWindow = infoWindow;
     });
@@ -512,18 +670,16 @@ function clearRoute() {
 }
 
 function fitRouteBounds(path) {
-  const bounds = new naver.maps.LatLngBounds();
+  const bounds = new naver.maps.LatLngBounds(
+    createLatLng(path[0]),
+    createLatLng(path[0])
+  );
 
   path.forEach(coord => {
     bounds.extend(createLatLng(coord));
   });
 
-  map.fitBounds(bounds, {
-    top: 70,
-    right: 70,
-    bottom: 70,
-    left: 70
-  });
+  map.fitBounds(bounds);
 }
 
 function renderRouteOptions() {
@@ -553,6 +709,12 @@ function renderRouteOptions() {
 
   sortedCandidates.forEach((route, index) => {
     const grade = getGrade(route, profile);
+    const warnings = getWarningsForRoute(route);
+
+    const warningText = warnings.length > 0
+      ? `<p style="color:#d46b08;font-weight:bold;">주의 경사 ${warnings.length}개 구간 포함</p>`
+      : "";
+
     const card = document.createElement("div");
     card.className = "route-option-card";
 
@@ -562,6 +724,7 @@ function renderRouteOptions() {
       <p>${route.summary}</p>
       <p>거리 ${route.distance} · 예상 시간 ${route.time}</p>
       <p>${mobilityLabels[profile]} 기준: <strong>${gradeText[grade]}</strong></p>
+      ${warningText}
     `;
 
     card.addEventListener("click", () => showRoute(route));
@@ -574,8 +737,9 @@ function renderRouteOptions() {
 function showRoute(route) {
   const profile = mobilitySelect.value;
   const startName = places[FIXED_START_ID].name;
-  const endName = places[endSelect.value].name;
+  const arrivalName = route.arrivalName || destinations[endSelect.value].name;
   const grade = getGrade(route, profile);
+  const warningsOnRoute = getWarningsForRoute(route);
 
   clearRoute();
 
@@ -604,7 +768,7 @@ function showRoute(route) {
   const endMarker = new naver.maps.Marker({
     position: createLatLng(route.path[route.path.length - 1]),
     map,
-    title: "도착: " + endName,
+    title: "도착: " + arrivalName,
     icon: {
       content: `<div style="background:#ff4d4f;color:white;padding:6px 10px;border-radius:999px;font-weight:bold;font-size:13px;">도착</div>`,
       anchor: new naver.maps.Point(20, 20)
@@ -613,12 +777,59 @@ function showRoute(route) {
 
   routeMarkers.push(startMarker, endMarker);
 
+  warningsOnRoute.forEach(warning => {
+    const warningMarker = new naver.maps.Marker({
+      position: createLatLng(warning.coord),
+      map,
+      title: warning.text,
+      icon: {
+        content: `
+          <div style="
+            background:#ff9800;
+            color:white;
+            padding:6px 10px;
+            border-radius:999px;
+            font-weight:bold;
+            font-size:12px;
+            white-space:nowrap;
+            box-shadow:0 4px 12px rgba(0,0,0,0.25);
+          ">
+            경사 ${warning.angle}
+          </div>
+        `,
+        anchor: new naver.maps.Point(35, 20)
+      }
+    });
+
+    const warningInfo = new naver.maps.InfoWindow({
+      content: `
+        <div style="padding:10px;min-width:160px;font-size:13px;line-height:1.5;">
+          <strong>주의 지점</strong><br>
+          ${warning.text}<br>
+          이동약자 유형에 따라 보조가 필요할 수 있습니다.
+        </div>
+      `
+    });
+
+    naver.maps.Event.addListener(warningMarker, "click", () => {
+      closeOpenedInfoWindow();
+      warningInfo.open(map, warningMarker);
+      openedInfoWindow = warningInfo;
+    });
+
+    routeMarkers.push(warningMarker);
+  });
+
   fitRouteBounds(route.path);
 
   const routeCard = document.getElementById("routeCard");
   routeCard.classList.remove("hidden");
 
-  document.getElementById("routeName").textContent = `${startName} → ${endName}`;
+  const warningSlopeText = warningsOnRoute.length > 0
+    ? warningsOnRoute.map(warning => warning.angle).join(", ") + " 경사 구간 포함"
+    : route.slope;
+
+  document.getElementById("routeName").textContent = `${startName} → ${arrivalName}`;
   document.getElementById("routeSummary").textContent = route.summary;
 
   const gradeEl = document.getElementById("routeGrade");
@@ -627,7 +838,7 @@ function showRoute(route) {
 
   document.getElementById("distance").textContent = route.distance;
   document.getElementById("time").textContent = route.time;
-  document.getElementById("slope").textContent = route.slope;
+  document.getElementById("slope").textContent = warningSlopeText;
   document.getElementById("curb").textContent = route.curb;
   document.getElementById("elevator").textContent = route.elevator;
   document.getElementById("restroom").textContent = route.restroom;
@@ -718,73 +929,3 @@ setupFixedStart();
 populateDestinationSelect();
 renderBuildingMarkers();
 renderRouteOptions();
-function enableCoordinatePicker() {
-  const panel = document.createElement("div");
-  panel.style.position = "fixed";
-  panel.style.left = "12px";
-  panel.style.bottom = "12px";
-  panel.style.zIndex = "9999";
-  panel.style.background = "white";
-  panel.style.border = "1px solid #ddd";
-  panel.style.borderRadius = "14px";
-  panel.style.padding = "12px";
-  panel.style.boxShadow = "0 8px 24px rgba(0,0,0,0.15)";
-  panel.style.fontSize = "13px";
-  panel.style.maxWidth = "320px";
-
-  panel.innerHTML = `
-    <strong>좌표 찍기 모드</strong>
-    <p style="margin:6px 0;color:#666;">
-      지도에서 건물 입구나 경로 꺾이는 지점을 클릭하면 좌표가 복사됩니다.
-    </p>
-    <div id="pickedCoord" style="font-family:monospace;color:#111;">
-      아직 선택된 좌표 없음
-    </div>
-  `;
-
-  document.body.appendChild(panel);
-
-  let tempMarker = null;
-
-  naver.maps.Event.addListener(map, "click", function (e) {
-    const lat = e.coord.lat();
-    const lng = e.coord.lng();
-
-    const coordText = `[${lat.toFixed(6)}, ${lng.toFixed(6)}]`;
-
-    document.getElementById("pickedCoord").textContent = coordText;
-
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(coordText);
-    }
-
-    if (tempMarker) {
-      tempMarker.setMap(null);
-    }
-
-    tempMarker = new naver.maps.Marker({
-      position: new naver.maps.LatLng(lat, lng),
-      map: map,
-      icon: {
-        content: `
-          <div style="
-            background:#ff4d4f;
-            color:white;
-            padding:6px 10px;
-            border-radius:999px;
-            font-weight:bold;
-            font-size:12px;
-            white-space:nowrap;
-          ">
-            선택 좌표
-          </div>
-        `,
-        anchor: new naver.maps.Point(20, 20)
-      }
-    });
-
-    console.log(coordText);
-  });
-}
-
-enableCoordinatePicker();
