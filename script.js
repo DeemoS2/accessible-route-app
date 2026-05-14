@@ -11,50 +11,74 @@ const places = {
 
   central_library: {
     name: "중앙도서관",
-    coord: [37.281333, 127.044228],
+    coord: [37.281673, 127.044233],
     elevator: "있음",
-    restroom: "현장조사 후 입력",
-    note: "주요 건물"
+    restroom: "있음",
+    note: "출입구 턱 없음 / 장애인 화장실 있음"
   },
 
   seongho: {
     name: "성호관",
-    coord: [37.281673, 127.044233],
+    coord: [37.282868, 127.045097],
     elevator: "있음",
-    restroom: "현장조사 후 입력",
-    note: "주요 건물"
+    restroom: "있음",
+    note: "출입구 턱 없음 / 장애인 화장실 있음"
   },
 
   woncheon: {
     name: "원천관",
     coord: [37.282933, 127.043509],
     elevator: "없음",
-    restroom: "현장조사 후 입력",
-    note: "주요 건물"
+    restroom: "남자 있음 / 여자 없음",
+    note: "출입구 턱 없음 / 1층 남자화장실, 2층 여자화장실"
   },
 
   paldal: {
     name: "팔달관",
     coord: [37.284298, 127.044432],
     elevator: "있음",
-    restroom: "현장조사 후 입력",
-    note: "계단 경로와 우회 경로 구분 필요"
+    restroom: "있음",
+    note: "출입구 턱 없음 / 계단 경로와 우회 경로 구분 필요"
   },
 
   student_center_1: {
     name: "제1학생회관",
     coord: [37.283598, 127.045344],
     elevator: "있음",
-    restroom: "현장조사 후 입력",
-    note: "1층 경로와 2층 경로 구분"
+    restroom: "없음",
+    note: "출입구 턱 약 8cm / 장애인 화장실 없음"
   },
 
   student_center_2: {
     name: "제2학생회관",
     coord: [37.283206, 127.045966],
     elevator: "있음",
-    restroom: "현장조사 후 입력",
-    note: "정문 경로와 옆문 경로 구분"
+    restroom: "있음",
+    note: "출입구 턱 없음 / 장애인 화장실 있음"
+  },
+
+  yulgok: {
+    name: "율곡관",
+    coord: [37.282114, 127.046374],
+    elevator: "있음",
+    restroom: "있음",
+    note: "출입구 턱 없음 / 장애인 화장실 있음"
+  },
+
+  dasan: {
+    name: "다산관",
+    coord: [37.283030, 127.047527],
+    elevator: "있음",
+    restroom: "있음",
+    note: "출입구 턱 없음 / 장애인 화장실 있음"
+  },
+
+  hyegang: {
+    name: "혜강관",
+    coord: [37.283629, 127.048584],
+    elevator: "있음",
+    restroom: "있음",
+    note: "출입구 턱 없음 / 장애인 화장실 있음"
   }
 };
 
@@ -64,7 +88,10 @@ const destinations = {
   woncheon: { name: "원천관" },
   paldal: { name: "팔달관" },
   student_center_1: { name: "제1학생회관" },
-  student_center_2: { name: "제2학생회관" }
+  student_center_2: { name: "제2학생회관" },
+  yulgok: { name: "율곡관" },
+  dasan: { name: "다산관" },
+  hyegang: { name: "혜강관" }
 };
 
 const destinationIds = Object.keys(destinations);
@@ -145,10 +172,10 @@ const routes = {
       distance: "약 188m",
       time: "약 4분",
       slope: "평지 구간",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "중앙도서관 엘리베이터: 있음",
-      restroom: "중앙도서관 장애인 화장실: 현장조사 후 입력",
-      surface: "노면 상태: 현장조사 후 입력",
+      restroom: "중앙도서관 장애인 화장실: 있음",
+      surface: "노면 상태: 양호",
       profileGrades: {
         wheelchair: "available",
         crutch: "available",
@@ -172,9 +199,9 @@ const routes = {
       distance: "약 424m",
       time: "약 9분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "성호관 엘리베이터: 있음",
-      restroom: "성호관 장애인 화장실: 현장조사 후 입력",
+      restroom: "성호관 장애인 화장실: 있음",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
         wheelchair: "available",
@@ -199,9 +226,9 @@ const routes = {
       distance: "약 372m",
       time: "약 8분",
       slope: "16.1도 급경사 구간 포함",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "성호관 엘리베이터: 있음",
-      restroom: "성호관 장애인 화장실: 현장조사 후 입력",
+      restroom: "성호관 장애인 화장실: 있음",
       surface: "노면 상태: 현장조사 후 입력",
       profileGrades: {
         wheelchair: "blocked",
@@ -220,16 +247,16 @@ const routes = {
 
   "main_gate-woncheon": [
     {
-      id: "main_gate_woncheon_stairs",
-      title: "정문 → 원천관 계단 포함 경로",
-      arrivalName: "원천관",
-      summary: "가장 직접적인 경로이지만 계단이 포함될 수 있습니다.",
+      id: "main_gate_woncheon_stairs_2f",
+      title: "정문 → 원천관 2층 계단 포함 경로",
+      arrivalName: "원천관 2층",
+      summary: "정문에서 원천관 2층으로 직접 접근하는 경로입니다. 계단이 포함될 수 있습니다.",
       distance: "약 395m",
       time: "약 8분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "원천관 엘리베이터: 없음",
-      restroom: "원천관 장애인 화장실: 현장조사 후 입력",
+      restroom: "원천관 1층 남자 장애인 화장실: 있음 / 여자 장애인 화장실: 없음",
       surface: "계단 포함 가능",
       profileGrades: {
         wheelchair: "blocked",
@@ -245,16 +272,16 @@ const routes = {
       ]
     },
     {
-      id: "main_gate_woncheon_back",
-      title: "정문 → 원천관 후문 무계단 경로",
-      arrivalName: "원천관 후문",
-      summary: "휠체어와 유모차 사용자를 고려한 원천관 후문 접근 경로입니다.",
+      id: "main_gate_woncheon_back_2f",
+      title: "정문 → 원천관 후문 2층 무계단 경로",
+      arrivalName: "원천관 후문 2층",
+      summary: "정문에서 원천관 후문 2층으로 접근하는 무계단 경로입니다.",
       distance: "약 405m",
       time: "약 9분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "원천관 엘리베이터: 없음",
-      restroom: "원천관 장애인 화장실: 현장조사 후 입력",
+      restroom: "원천관 2층 여자화장실 / 여자 장애인 화장실: 없음",
       surface: "무계단 우선 경로",
       profileGrades: {
         wheelchair: "available",
@@ -268,6 +295,31 @@ const routes = {
         [37.283237, 127.044601],
         [37.283326, 127.044271]
       ]
+    },
+    {
+      id: "main_gate_woncheon_back_1f",
+      title: "정문 → 원천관 후문 1층 무계단 경로",
+      arrivalName: "원천관 후문 1층",
+      summary: "정문에서 원천관 후문 1층으로 접근하는 무계단 경로입니다.",
+      distance: "약 371m",
+      time: "약 8분",
+      slope: "경사 정보 조사 중",
+      curb: "없음",
+      elevator: "원천관 엘리베이터: 없음",
+      restroom: "원천관 1층 남자 장애인 화장실: 있음",
+      surface: "무계단 우선 경로",
+      profileGrades: {
+        wheelchair: "available",
+        crutch: "available",
+        stroller: "available",
+        carrier: "available"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281832, 127.043649],
+        [37.283071, 127.044470],
+        [37.283086, 127.044263]
+      ]
     }
   ],
 
@@ -280,9 +332,9 @@ const routes = {
       distance: "약 508m",
       time: "약 11분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "팔달관 엘리베이터: 있음",
-      restroom: "팔달관 장애인 화장실: 현장조사 후 입력",
+      restroom: "팔달관 장애인 화장실: 있음",
       surface: "계단 포함 가능",
       profileGrades: {
         wheelchair: "blocked",
@@ -309,9 +361,9 @@ const routes = {
       distance: "약 669m",
       time: "약 14분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "팔달관 엘리베이터: 있음",
-      restroom: "팔달관 장애인 화장실: 현장조사 후 입력",
+      restroom: "팔달관 장애인 화장실: 있음",
       surface: "무계단 우선 경로",
       profileGrades: {
         wheelchair: "available",
@@ -336,9 +388,9 @@ const routes = {
       distance: "약 648m",
       time: "약 13분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "팔달관 엘리베이터: 있음",
-      restroom: "팔달관 장애인 화장실: 현장조사 후 입력",
+      restroom: "팔달관 장애인 화장실: 있음",
       surface: "무계단 우선 경로",
       profileGrades: {
         wheelchair: "available",
@@ -370,15 +422,15 @@ const routes = {
       distance: "약 450m",
       time: "약 10분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "약 8cm",
       elevator: "제1학생회관 엘리베이터: 있음",
-      restroom: "제1학생회관 장애인 화장실: 현장조사 후 입력",
-      surface: "노면 상태: 현장조사 후 입력",
+      restroom: "제1학생회관 장애인 화장실: 없음",
+      surface: "출입구 턱 있음",
       profileGrades: {
-        wheelchair: "caution",
+        wheelchair: "assist",
         crutch: "available",
-        stroller: "caution",
-        carrier: "available"
+        stroller: "assist",
+        carrier: "caution"
       },
       path: [
         [37.280060, 127.043724],
@@ -395,15 +447,15 @@ const routes = {
       distance: "약 456m",
       time: "약 10분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "약 8cm",
       elevator: "제1학생회관 엘리베이터: 있음",
-      restroom: "제1학생회관 장애인 화장실: 현장조사 후 입력",
-      surface: "노면 상태: 현장조사 후 입력",
+      restroom: "제1학생회관 장애인 화장실: 없음",
+      surface: "출입구 턱 있음",
       profileGrades: {
-        wheelchair: "available",
+        wheelchair: "assist",
         crutch: "available",
-        stroller: "available",
-        carrier: "available"
+        stroller: "assist",
+        carrier: "caution"
       },
       path: [
         [37.280060, 127.043724],
@@ -423,9 +475,9 @@ const routes = {
       distance: "약 511m",
       time: "약 11분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "제2학생회관 엘리베이터: 있음",
-      restroom: "제2학생회관 장애인 화장실: 현장조사 후 입력",
+      restroom: "제2학생회관 장애인 화장실: 있음",
       surface: "무계단 우선 경로",
       profileGrades: {
         wheelchair: "available",
@@ -450,9 +502,9 @@ const routes = {
       distance: "약 505m",
       time: "약 11분",
       slope: "경사 정보 조사 중",
-      curb: "현장조사 후 입력",
+      curb: "없음",
       elevator: "제2학생회관 엘리베이터: 있음",
-      restroom: "제2학생회관 장애인 화장실: 현장조사 후 입력",
+      restroom: "제2학생회관 장애인 화장실: 있음",
       surface: "계단 포함 가능",
       profileGrades: {
         wheelchair: "blocked",
@@ -467,6 +519,105 @@ const routes = {
         [37.283384, 127.044893],
         [37.283535, 127.045558],
         [37.283318, 127.045899]
+      ]
+    }
+  ],
+
+  "main_gate-yulgok": [
+    {
+      id: "main_gate_yulgok_1",
+      title: "정문 → 율곡관 기본 경로",
+      arrivalName: "율곡관",
+      summary: "정문에서 율곡관으로 이동하는 평지 중심의 기본 보행 경로입니다.",
+      distance: "약 421m",
+      time: "약 9분",
+      slope: "평지 구간",
+      curb: "없음",
+      elevator: "율곡관 엘리베이터: 있음",
+      restroom: "율곡관 장애인 화장실: 있음",
+      surface: "노면 상태: 양호",
+      ignoreSlopeWarnings: true,
+      profileGrades: {
+        wheelchair: "available",
+        crutch: "available",
+        stroller: "available",
+        carrier: "available"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281316, 127.043684],
+        [37.281413, 127.046079],
+        [37.281767, 127.046060],
+        [37.281827, 127.046382]
+      ]
+    }
+  ],
+
+  "main_gate-dasan": [
+    {
+      id: "main_gate_dasan_1",
+      title: "정문 → 다산관 기본 경로",
+      arrivalName: "다산관",
+      summary: "정문에서 다산관으로 이동하는 평지 중심의 기본 보행 경로입니다.",
+      distance: "약 651m",
+      time: "약 14분",
+      slope: "평지 구간",
+      curb: "없음",
+      elevator: "다산관 엘리베이터: 있음",
+      restroom: "다산관 장애인 화장실: 있음",
+      surface: "노면 상태: 양호",
+      ignoreSlopeWarnings: true,
+      profileGrades: {
+        wheelchair: "available",
+        crutch: "available",
+        stroller: "available",
+        carrier: "available"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281316, 127.043684],
+        [37.281424, 127.046866],
+        [37.282536, 127.046830],
+        [37.282592, 127.047028],
+        [37.282609, 127.047685],
+        [37.282866, 127.047675]
+      ]
+    }
+  ],
+
+  "main_gate-hyegang": [
+    {
+      id: "main_gate_hyegang_1",
+      title: "정문 → 혜강관 기본 경로",
+      arrivalName: "혜강관",
+      summary: "정문에서 혜강관으로 이동하는 평지 중심의 기본 보행 경로입니다.",
+      distance: "약 798m",
+      time: "약 16분",
+      slope: "평지 구간",
+      curb: "없음",
+      elevator: "혜강관 엘리베이터: 있음",
+      restroom: "혜강관 장애인 화장실: 있음",
+      surface: "노면 상태: 양호",
+      ignoreSlopeWarnings: true,
+      profileGrades: {
+        wheelchair: "available",
+        crutch: "available",
+        stroller: "available",
+        carrier: "available"
+      },
+      path: [
+        [37.280060, 127.043724],
+        [37.281316, 127.043684],
+        [37.281424, 127.046866],
+        [37.282536, 127.046830],
+        [37.282592, 127.047028],
+        [37.282609, 127.047685],
+        [37.282776, 127.047697],
+        [37.282787, 127.048053],
+        [37.283310, 127.048050],
+        [37.283304, 127.048175],
+        [37.283595, 127.048187],
+        [37.283593, 127.048465]
       ]
     }
   ]
@@ -553,6 +704,10 @@ function isWarningOnRoute(warning, path) {
 }
 
 function getWarningsForRoute(route) {
+  if (route.ignoreSlopeWarnings) {
+    return [];
+  }
+
   return slopeWarnings.filter(warning => isWarningOnRoute(warning, route.path));
 }
 
@@ -825,9 +980,9 @@ function showRoute(route) {
   const routeCard = document.getElementById("routeCard");
   routeCard.classList.remove("hidden");
 
-  const warningSlopeText = warningsOnRoute.length > 0
-    ? warningsOnRoute.map(warning => warning.angle).join(", ") + " 경사 구간 포함"
-    : route.slope;
+ const warningSlopeText = warningsOnRoute.length > 0
+  ? warningsOnRoute.map(warning => warning.angle).join(", ") + " 경사 구간 포함"
+  : "평지 구간";
 
   document.getElementById("routeName").textContent = `${startName} → ${arrivalName}`;
   document.getElementById("routeSummary").textContent = route.summary;
